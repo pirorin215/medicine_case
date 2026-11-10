@@ -69,9 +69,9 @@ check_medicine_case_promicro_port() {
     fi
 
     # 固定ポートの保護（~/dev/Arduino/AGENTS.md §8）
-    # 開発共通ポート 212101 以外の usbmodem への書込は意図確認が必要
+    # §8 表の固定ポートへの誤書込を防止（自ポート 1401 への書込は正当）
     case "$MEDICINE_CASE_PROMICRO_PORT" in
-        /dev/cu.usbmodemHIDEF1|/dev/cu.usbmodemHIDPC1|/dev/cu.usbmodem212301)
+        /dev/cu.usbmodemHIDEF1|/dev/cu.usbmodemHIDPC1|/dev/cu.usbmodem212301|/dev/cu.usbmodem1101)
             log_error "$MEDICINE_CASE_PROMICRO_PORT は固定ポート（§8 保護対象）です。書き込めません。"
             exit 1
             ;;
